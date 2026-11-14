@@ -1,19 +1,21 @@
-import ResponsiveHeroBanner from "@/components/ui/responsive-hero-banner";
+import { DM_Serif_Display, Source_Sans_3 } from "next/font/google";
+import HomePage from "@/components/home/HomePage";
 
-export default function Home() {
-  return (
-    <ResponsiveHeroBanner
-      badgeLabel="NASA SPACE APPS 2026"
-      badgeText="Built for autonomous crew health support"
-      navLinks={[]}
-      title="Health intelligence"
-      titleLine2="beyond Earth"
-      description="AstraPulse helps astronauts recognize cardiovascular changes, understand shifts from their personal baseline, and take informed action when Earth is hours away."
-      primaryButtonText=""
-      primaryButtonHref="/dashboard"
-      secondaryButtonText="Overview"
-      secondaryButtonHref="#overview"
-      showHeroActions={true}
-    />
-  );
+const body = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const display = DM_Serif_Display({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+export default function Page() {
+  return <HomePage fontClassName={`${body.variable} ${display.variable}`} />;
 }
