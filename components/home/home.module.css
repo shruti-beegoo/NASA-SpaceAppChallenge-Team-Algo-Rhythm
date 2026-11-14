@@ -7,8 +7,8 @@
   --glass: rgba(20, 12, 12, .55); --glass-2: rgba(26, 15, 14, .68);
   --radius: 18px; --radius-lg: 26px; --maxw: 1180px;
   --shadow: 0 30px 80px -30px rgba(0, 0, 0, .75);
-  --font: var(--font-body), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-head: var(--font-display), Georgia, 'Times New Roman', serif;
+  --font: var(--font-body, Inter), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-head: var(--font-display, Georgia), 'Times New Roman', serif;
 
   position: relative;
   min-height: 100vh;
