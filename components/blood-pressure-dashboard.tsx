@@ -16,7 +16,7 @@ import {
   Eye,
   ExternalLink,
   FlaskConical,
-  Gamepad2,
+  PawPrint,
   Gauge,
   HeartPulse,
   LayoutDashboard,
@@ -49,6 +49,7 @@ import {
 import { db } from "@/lib/db";
 import { MissionCalendar } from "@/components/mission-calendar";
 import { CrewConnectPanel } from "@/components/CrewConnectPanel";
+import { CompanionPeek } from "@/components/wellness/CompanionPeek";
 import { useLocale } from "@/components/LocaleProvider";
 import {
   assessReading,
@@ -441,6 +442,8 @@ export function BloodPressureDashboard() {
           <Link className="nav-button" href="/dashboard/forecast" aria-label="Health trajectory forecast"><span>Forecast</span></Link>
           <Link className="nav-button" href="/dashboard/location" aria-label="Interplanetary location"><span>Location</span></Link>
           <Link className="nav-button" href="/dashboard/wellness" aria-label="Orbital Reset wellness game"><span>Wellness</span></Link>
+          <Link className="nav-button" href="/dashboard/companion" aria-label="Wellness companion pet"><span>Companion</span></Link>
+          <Link className="nav-button" href="/dashboard/innerstellar" aria-label="Innerstellar calm observatory"><span>Innerstellar</span></Link>
           <button type="button" className="nav-button" aria-label="Trends" onClick={() => scrollToSection("health-trends")}><span>Trends</span></button>
           <button type="button" className="nav-button" aria-label="Crew" onClick={() => openUtilityPanel("crew")}><span>Crew</span></button>
         </nav>
@@ -632,7 +635,7 @@ export function BloodPressureDashboard() {
         <button onClick={() => setPanelOpen(true)} className="mobile-add"><Plus size={22}/></button>
         <Link href="/dashboard/skin"><ScanFace size={19}/><span>Skin</span></Link>
         <Link href="/dashboard/exercise"><Dumbbell size={19}/><span>Exercise</span></Link>
-        <Link href="/dashboard/wellness"><Gamepad2 size={19}/><span>Reset</span></Link>
+        <Link href="/dashboard/companion"><PawPrint size={19}/><span>Buddy</span></Link>
       </nav>
 
       {panelOpen && <button className="panel-scrim" aria-label="Close panel" onClick={() => setPanelOpen(false)} />}
@@ -654,6 +657,7 @@ export function BloodPressureDashboard() {
       </aside>
       <MissionCalendar open={missionCalendarOpen} onClose={() => setMissionCalendarOpen(false)} />
       <CrewConnectPanel open={crewCommsOpen} onClose={() => setCrewCommsOpen(false)} />
+      <CompanionPeek />
 
       {utilityPanel && <button className="panel-scrim" aria-label="Close information panel" onClick={() => setUtilityPanel(null)} />}
       <aside className={`reading-panel utility-panel ${utilityPanel ? "open" : ""}`} aria-hidden={!utilityPanel}>

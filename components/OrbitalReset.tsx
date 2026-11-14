@@ -366,7 +366,7 @@ export function OrbitalReset() {
       <header className="orbital-reset-header">
         <Link href="/dashboard"><ArrowLeft size={17} /> Health dashboard</Link>
         <div className="orbital-reset-brand"><span><HeartPulse size={18} /></span><b>ASTRA</b>PULSE</div>
-        <span className="orbital-offline"><i /> OFFLINE READY</span>
+        <span className="orbital-header-links"><Link href="/dashboard/innerstellar">Innerstellar</Link><Link href="/dashboard/companion">Companion</Link><span className="orbital-offline"><i /> OFFLINE READY</span></span>
       </header>
 
       <section className="orbital-reset-heading">
@@ -415,7 +415,8 @@ export function OrbitalReset() {
                 <div className="orbital-summary"><span><b>{formatTime(duration)}</b><small>session</small></span><span><b>{rings}</b><small>rings</small></span><span><b>{stars}</b><small>stars</small></span></div>
                 <span>Optional check-in: how do you feel now?</span>
                 <div className="mood-options">{(["Calmer", "Same", "More tense"] as Mood[]).map((mood) => <button type="button" key={mood} className={savedMood === mood ? "selected" : ""} onClick={() => saveMood(mood)}>{mood}</button>)}</div>
-                {savedMood && <small className="mood-saved">Check-in saved locally on this device.</small>}
+                {savedMood && <small className="mood-saved">Check-in saved locally on this device. Your companion will feel it too.</small>}
+                <Link className="orbital-companion-link" href="/dashboard/companion"><Sparkles size={15} /> Visit your companion</Link>
                 <button className="orbital-restart-button" type="button" onClick={startSession}><RotateCcw size={16} /> Play again</button>
               </div>
             </div>

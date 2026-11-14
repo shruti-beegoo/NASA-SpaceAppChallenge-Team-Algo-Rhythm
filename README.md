@@ -106,6 +106,10 @@ The skin-monitoring module is available at **http://localhost:3000/dashboard/ski
 
 The optional Orbital Reset wellness game is available at **http://localhost:3000/dashboard/wellness**. It includes a 45-second presentation mode plus two- and three-minute sessions; check-ins are stored only in local browser storage.
 
+The **Crew Companion** is available at **http://localhost:3000/dashboard/companion**. Astronauts pick a cute pet (moon bunny, star kitten, baby alien, water bear or pocket robot) whose health follows their exercise logs and whose mood follows their check-ins and Orbital Reset results. It suggests calming activities that match how they feel, and a presentation mode can show each state on stage. A small version of the pet also floats on the dashboard.
+
+**Innerstellar** is available at **http://localhost:3000/dashboard/innerstellar**. It is a dim observatory with four moments (restless, overloaded, want company, want quiet) and five tiny experiences: send a thought into orbit (never saved), tune a moon (wind, static, radio and lo-fi, all generated offline with Web Audio), tend a drifting garden, listen for a fictional signal, and a guided or freeform breathing constellation.
+
 The Habitat Environment & Crew Safety module is available at **http://localhost:3000/dashboard/environment**. It uses simulated cabin telemetry, includes a localized CO₂ demonstration scenario, and does not connect to or control real ECLSS hardware.
 
 ### Enable Gemini image review

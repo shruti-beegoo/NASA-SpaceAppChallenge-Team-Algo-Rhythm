@@ -184,9 +184,9 @@ const FEATURES = [
   },
   {
     icon: icons.leads,
-    title: "Orbital Reset",
-    body: "An offline wellness mini-game with guided breathing rings, gentle movement, and optional mood check-ins.",
-    href: "/dashboard/wellness",
+    title: "Mental wellbeing",
+    body: "A cute companion pet that mirrors your mood and workouts, the Innerstellar calm observatory, and the Orbital Reset breathing game.",
+    href: "/dashboard/companion",
   },
   {
     icon: icons.globe,
@@ -219,6 +219,8 @@ const FOOTER_COLS = [
       { label: "Health console", href: "/dashboard" },
       { label: "Skin triage", href: "/dashboard/skin" },
       { label: "Orbital Reset", href: "/dashboard/wellness" },
+      { label: "Companion", href: "/dashboard/companion" },
+      { label: "Innerstellar", href: "/dashboard/innerstellar" },
     ],
   },
   {
