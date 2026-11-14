@@ -28,6 +28,7 @@ The prototype will use realistic simulated data. It will represent readings supp
 ## MVP features
 
 - Responsive dashboard for desktop and mobile
+- Interactive mission calendar with launch, Earth, return, duration, and mission-progress views
 - Manual or simulated blood-pressure and heart-rate readings
 - Symptom check-in, including dizziness, headache, fatigue, and chest discomfort
 - Measurement context such as resting, after exercise, or after waking
@@ -37,6 +38,11 @@ The prototype will use realistic simulated data. It will represent readings supp
 - Recommended-action checklist and follow-up reminder
 - Mission simulation showing a gradual change across several days
 - Offline access and local-first data storage
+- Dermatological image triage with structured uncertainty, offline fallback guidance, and contextual follow-up
+- Mandatory exercise planning, completion logging, compliance tracking, and in-app smart reminders
+- Immune-surveillance trends for IgM repertoire, T-cell function, cytokine activity, and latent-virus reactivation
+- **Orbital Reset** offline wellness mini-game with guided breathing rings, gentle movement, and optional mood check-ins
+- Habitat environment monitoring for cabin atmosphere, ECLSS status, health correlations, and scheduled safety checks
 
 ## Initial dashboard layout
 
@@ -84,6 +90,47 @@ Astronaut Maya begins with stable readings. Over several mission days, her readi
 - **Vercel or Netlify** for the public demo
 
 The initial prototype will avoid an unnecessary cloud dependency. Optional synchronization can be added after the complete offline workflow is working.
+
+## Run the prototype
+
+Install [Node.js 22 LTS](https://nodejs.org/) and then run:
+
+```powershell
+npm install
+npm run dev
+```
+
+Open **http://localhost:3000** to view the responsive AstraPulse homepage. Choose **Open health console** to enter the monitoring app at **http://localhost:3000/dashboard**. Use **Record reading** to enter a blood-pressure assessment. Saved readings are stored locally in IndexedDB and update the status cards and seven-day chart.
+
+The skin-monitoring module is available at **http://localhost:3000/dashboard/skin**. Without an API key, its interface and offline contingency state still work, but remote image analysis and follow-up chat remain unavailable.
+
+The optional Orbital Reset wellness game is available at **http://localhost:3000/dashboard/wellness**. It includes a 45-second presentation mode plus two- and three-minute sessions; check-ins are stored only in local browser storage.
+
+The Habitat Environment & Crew Safety module is available at **http://localhost:3000/dashboard/environment**. It uses simulated cabin telemetry, includes a localized CO₂ demonstration scenario, and does not connect to or control real ECLSS hardware.
+
+### Enable Gemini image review
+
+1. Copy `.env.example` to `.env.local`.
+2. Create an API key in [Google AI Studio](https://aistudio.google.com/apikey).
+3. Set the server-only value:
+
+   ```dotenv
+   GEMINI_API_KEY=your_key_here
+   GEMINI_MODEL=gemini-3.8-flash
+   ```
+
+4. Restart `npm run dev` after changing the environment file.
+
+Never prefix the key with `NEXT_PUBLIC_`, place it in frontend code, or commit `.env.local`. Uploaded images are sent to the configured Gemini API for the current request and are not stored by this prototype.
+
+Because the skin-analysis endpoint uses a server Route Handler, deployment now requires a Next.js-capable host such as Vercel rather than static-only GitHub Pages.
+
+To check the production build:
+
+```powershell
+npm run typecheck
+npm run build
+```
 
 ## High-level architecture
 
@@ -149,7 +196,7 @@ Simulated device or manual entry
 
 ## Project status
 
-Planning and MVP definition are in progress. Application setup and the first responsive dashboard are the next development milestones.
+The responsive product homepage, blood-pressure dashboard, dermatological triage, exercise tracker, and immune-surveillance module are implemented. The current prototype includes local cardiovascular assessment, baseline-relative health and immune trends, an explainable status preview, IndexedDB persistence, a server-side multimodal analysis route, contextual skin follow-up, and basic PWA/offline support. Medical-rule validation and team review are the next milestones.
 
 ## Team
 
@@ -158,3 +205,5 @@ Planning and MVP definition are in progress. Application setup and the first res
 ## Disclaimer
 
 This hackathon prototype is not intended for clinical use. It does not replace a qualified medical professional, validated medical hardware, or official mission medical procedures.
+
+Skin-image results describe visible patterns and possible contributors; they do not establish a diagnosis. Treatment, isolation, and evacuation decisions must follow official mission procedures and qualified medical review.
