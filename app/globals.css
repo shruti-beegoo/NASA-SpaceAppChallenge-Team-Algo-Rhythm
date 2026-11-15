@@ -1274,3 +1274,80 @@ html { scroll-behavior: smooth; }
 .cx-card.metric-card[data-art] .reading-value span { color: #8e82c4; }
 .cx-card.metric-card[data-art] .symptom-state { margin: 20px 0 16px; color: #fff; }
 .cx-card.metric-card[data-art] .baseline-row { margin-top: auto; }
+
+
+/* =====================================================================
+   Forecast page cards — same banner / avatar / stat-box template.
+   ===================================================================== */
+.cx-card.forecast-card[data-art] { min-width: 0; }
+.cx-card.forecast-card[data-art] .eyebrow { color: var(--accent); }
+.cx-card.forecast-card[data-art] .forecast-section-title { margin-top: 16px; }
+.cx-card.forecast-card[data-art] .forecast-section-title h2 { color: #fff; }
+.cx-card.forecast-card[data-art] .forecast-section-title > svg {
+  width: 46px; height: 46px; flex: 0 0 auto; padding: 12px; box-sizing: border-box; color: var(--accent);
+  border: 2px solid var(--accent); border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.22), rgba(26,18,66,.96) 70%);
+  box-shadow: 0 0 0 4px rgba(18,14,50,.9), 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* time slider card */
+.cx-card.forecast-timeline[data-art] .forecast-section-title > strong {
+  align-self: flex-start; padding: 7px 13px; color: var(--accent); font-size: 12px; letter-spacing: .08em;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 15%, rgba(10,8,34,.6));
+}
+.cx-card.forecast-timeline[data-art] input { width: calc(100% - 12px); accent-color: var(--accent); }
+.cx-card.forecast-timeline[data-art] .forecast-checkpoints button { color: #a99fcf; }
+.cx-card.forecast-timeline[data-art] .forecast-checkpoints button.selected { color: var(--accent); }
+
+/* the three result cards */
+.cx-card.prognosis-card[data-art] .forecast-card-icon {
+  position: relative; z-index: 2; width: 46px; height: 46px; margin: -24px 6px 14px; box-sizing: border-box;
+  color: var(--accent); border: 2px solid var(--accent); border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.22), rgba(26,18,66,.96) 70%);
+  box-shadow: 0 0 0 4px rgba(18,14,50,.9), 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.cx-card.prognosis-card[data-art] h2 { margin: 8px 6px; color: #fff; }
+.cx-card.prognosis-card[data-art] p:not(.eyebrow) { color: #aeb8da; }
+.cx-card .forecast-meter { background: rgba(255,255,255,.1); }
+.cx-card .forecast-meter span {
+  background: linear-gradient(90deg, #8b5cf6, var(--accent));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.cx-card.prognosis-card[data-art] small {
+  margin-top: 12px; padding: 10px 12px; color: #dcd6f7;
+  border: 1px solid rgba(170,140,255,.18); border-radius: 12px; background: rgba(6,9,28,.46);
+  box-shadow: inset 0 1px rgba(255,255,255,.04);
+}
+.cx-card.prognosis-card[data-art] small svg { flex: 0 0 auto; color: var(--accent); }
+
+/* preparedness list */
+.cx-card .forecast-intro { color: #aab6d8; }
+.cx-card .prep-list div {
+  align-items: center; padding: 10px 12px; color: #e8e3ff;
+  border: 1px solid rgba(170,140,255,.18); border-radius: 12px; background: rgba(6,9,28,.46);
+}
+.cx-card .prep-list svg { margin-top: 0; color: var(--accent); }
+
+/* simulator toggles */
+.cx-card .sim-toggle {
+  width: auto; padding: 12px; color: #b0a5d8;
+  border: 1px solid rgba(170,140,255,.18); border-radius: 12px; background: rgba(6,9,28,.46);
+}
+.cx-card .sim-toggle > svg { color: var(--accent); }
+.cx-card .sim-toggle b { color: #f3efff; }
+.cx-card .sim-toggle small { color: #a99fcf; }
+.cx-card .sim-toggle i {
+  padding: 4px 10px; color: #c7bdf0; letter-spacing: .08em;
+  border: 1px solid rgba(170,140,255,.3); border-radius: 999px;
+}
+.cx-card .sim-toggle:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.cx-card .sim-toggle.active {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, rgba(10,8,34,.6));
+}
+.cx-card .sim-toggle.active > svg { color: var(--accent); }
+.cx-card .sim-toggle.active i { color: #140f36; border-color: var(--accent); background: var(--accent); }
+.cx-card .simulation-result { border: 1px solid rgba(170,140,255,.18); background: rgba(6,9,28,.5); }
+.cx-card .simulation-result strong { color: var(--accent); }
+.cx-card .simulation-result span { color: #a99fcf; }

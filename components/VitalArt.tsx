@@ -38,6 +38,11 @@ const THEME_BY_ID: Record<string, ArtTheme> = {
   tcell: "cyan",
   cytokine: "amber",
   virus: "mint",
+  // forecast page
+  brain: "rose",
+  checklist: "cyan",
+  sim: "orange",
+  timeline: "mint",
 };
 
 export function artTheme(id: string): ArtTheme {
@@ -291,6 +296,46 @@ function Illustration({ id }: { id: string }): ReactNode {
           <circle className="va-soft va-line" cx="0" cy="0" r="15" />
           <circle className="va-acc" cx="-4" cy="-3" r="3" />
           <circle className="va-white" cx="5" cy="4" r="2" />
+        </>
+      );
+    case "brain":
+      return (
+        <>
+          <path className="va-soft va-line" d="M-2 -26 C-16 -30 -28 -20 -26 -8 C-34 -4 -32 10 -24 12 C-24 22 -12 28 -2 24 Z" />
+          <path className="va-soft va-line" d="M2 -26 C16 -30 28 -20 26 -8 C34 -4 32 10 24 12 C24 22 12 28 2 24 Z" />
+          <path className="va-acc-line va-thin" d="M-16 -12 C-9 -12 -9 -3 -16 -3 M16 -12 C9 -12 9 -3 16 -3 M-14 8 C-7 8 -7 15 -14 15 M14 8 C7 8 7 15 14 15" />
+          <circle className="va-acc" cx="0" cy="-8" r="2.4" />
+          <circle className="va-acc" cx="0" cy="8" r="2" />
+        </>
+      );
+    case "checklist":
+      return (
+        <>
+          <rect className="va-soft va-line" x="-19" y="-22" width="38" height="50" rx="6" />
+          <rect className="va-soft va-line" x="-8" y="-28" width="16" height="9" rx="3" />
+          <path className="va-acc-line" d="M-12 -8 l3.5 3.5 6.5 -7.5 M-12 7 l3.5 3.5 6.5 -7.5" />
+          <path className="va-line va-thin" d="M2 -7 H13 M2 8 H13 M-12 21 H13" />
+        </>
+      );
+    case "sim":
+      return (
+        <>
+          <path className="va-line va-thin" d="M-28 -14 H28 M-28 2 H28 M-28 18 H28" />
+          <circle className="va-acc" cx="-10" cy="-14" r="5.5" />
+          <circle className="va-white" cx="14" cy="2" r="5.5" />
+          <circle className="va-acc" cx="-18" cy="18" r="5.5" />
+          <path className="va-acc" d="M26 -26 l2.2 5.6 5.6 2.2 -5.6 2.2 -2.2 5.6 -2.2 -5.6 -5.6 -2.2 5.6 -2.2 Z" />
+        </>
+      );
+    case "timeline":
+      return (
+        <>
+          <ellipse className="va-line va-thin" cx="0" cy="0" rx="34" ry="12" transform="rotate(-20)" />
+          <circle className="va-soft va-line" cx="0" cy="0" r="12" />
+          <path className="va-line va-thin" d="M0 -6 V0 L5 3" />
+          <circle className="va-acc" cx="29" cy="-14" r="4" />
+          <circle className="va-acc" cx="-30" cy="12" r="2.2" />
+          <circle className="va-white" cx="-22" cy="-22" r="1.6" />
         </>
       );
     default:

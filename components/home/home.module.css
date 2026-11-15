@@ -281,6 +281,7 @@
 .pillLogin { background: linear-gradient(180deg, #b8462a, #8c2c16) }
 .pillSignup { background: linear-gradient(180deg, #d4582f, #a3381a); box-shadow: 0 8px 26px -10px rgba(255, 106, 43, .9) }
 .pillBtn:hover { transform: translateY(-1px); filter: brightness(1.12) }
+button.pillBtn { font-family: inherit; line-height: 1; cursor: pointer; appearance: none }
 
 /* ---------- badge ---------- */
 .badge {
