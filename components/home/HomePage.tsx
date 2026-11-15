@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import "lenis/dist/lenis.css";
 import PlanetCanvas from "./PlanetCanvas";
+import { LaunchAuth, type AuthMode } from "@/components/auth/LaunchAuth";
 import s from "./home.module.css";
 
 /* ------------------------------------------------------------------ */
@@ -247,6 +248,12 @@ const FOOTER_COLS = [
 
 export default function HomePage({ fontClassName }: { fontClassName?: string }) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<AuthMode>("login");
+  const openAuth = (mode: AuthMode) => {
+    setAuthMode(mode);
+    setAuthOpen(true);
+  };
   const [year, setYear] = useState<number | null>(null);
 
   // year computed on the client (avoids a server/client mismatch around New Year)
@@ -318,6 +325,8 @@ export default function HomePage({ fontClassName }: { fontClassName?: string }) 
     <div ref={rootRef} className={cx(s.home, fontClassName)}>
       <PlanetCanvas className={s.planetCanvas} />
 
+      <LaunchAuth open={authOpen} mode={authMode} onClose={() => setAuthOpen(false)} onModeChange={setAuthMode} />
+
       <div className={s.page} id="top">
         {/* ============ 1 · HERO ============ */}
         <header className={s.hero}>
@@ -332,12 +341,12 @@ export default function HomePage({ fontClassName }: { fontClassName?: string }) 
             </Link>
             <div className={s.navPill}>
               <LanguageMenu />
-              <Link href="/dashboard" className={cx(s.pillBtn, s.pillLogin)}>
+              <button type="button" className={cx(s.pillBtn, s.pillLogin)} onClick={() => openAuth("login")}>
                 Log in
-              </Link>
-              <Link href="/dashboard" className={cx(s.pillBtn, s.pillSignup)}>
+              </button>
+              <button type="button" className={cx(s.pillBtn, s.pillSignup)} onClick={() => openAuth("signup")}>
                 Sign up <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
-              </Link>
+              </button>
             </div>
           </nav>
 
