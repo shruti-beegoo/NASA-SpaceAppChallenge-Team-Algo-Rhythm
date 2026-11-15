@@ -50,6 +50,7 @@ import { db } from "@/lib/db";
 import { MissionCalendar } from "@/components/mission-calendar";
 import { CrewConnectPanel } from "@/components/CrewConnectPanel";
 import { CompanionPeek } from "@/components/wellness/CompanionPeek";
+import { VitalArt, artTheme } from "@/components/VitalArt";
 import { useLocale } from "@/components/LocaleProvider";
 import {
   assessReading,
@@ -493,17 +494,20 @@ export function BloodPressureDashboard() {
         </section>
 
         <section className="metric-grid" id="measurements">
-          <article className="metric-card primary-metric" id="blood-pressure-card">
+          <article className="metric-card primary-metric cx-card" id="blood-pressure-card" data-art={artTheme("bp")}>
+            <div className="card-banner" aria-hidden="true"><VitalArt id="bp" /></div>
             <div className="card-label"><span><Gauge size={17} /> {localeCopy.dashboard.bloodPressure}</span><em>{localeCopy.dashboard.resting}</em></div>
             <div className="reading-value"><strong>{latest.systolic}</strong><span>/</span><strong>{latest.diastolic}</strong><small>mmHg</small></div>
             <div className="baseline-row"><span>{localeCopy.dashboard.personalBaseline}</span><b>{BASELINE.systolic}/{BASELINE.diastolic} mmHg</b></div>
           </article>
-          <article className="metric-card" id="pulse-card">
+          <article className="metric-card cx-card" id="pulse-card" data-art={artTheme("pulse")}>
+            <div className="card-banner" aria-hidden="true"><VitalArt id="pulse" /></div>
             <div className="card-label"><span><HeartPulse size={17} /> {localeCopy.dashboard.pulse}</span></div>
             <div className="reading-value compact"><strong>{latest.pulse}</strong><small>bpm</small></div>
             <div className="baseline-row"><span>{localeCopy.dashboard.baseline}</span><b>{BASELINE.pulse} bpm</b></div>
           </article>
-          <article className="metric-card" id="symptoms-card">
+          <article className="metric-card cx-card" id="symptoms-card" data-art={artTheme("symptoms")}>
+            <div className="card-banner" aria-hidden="true"><VitalArt id="symptoms" /></div>
             <div className="card-label"><span><CircleUserRound size={17} /> {localeCopy.dashboard.symptoms}</span></div>
             <div className="symptom-state"><span className={latest.dizziness ? "warning-dot" : "clear-dot"} />{latest.dizziness ? "Dizziness recorded" : localeCopy.dashboard.noneReported}</div>
             <div className="baseline-row"><span>{localeCopy.dashboard.lastCheckIn}</span><b>{localeCopy.dashboard.justNow}</b></div>
@@ -523,10 +527,12 @@ export function BloodPressureDashboard() {
           <div className="additional-vitals-grid">
             {localizedVitals.map((vital) => (
               <article
-                className="vital-card"
+                className="vital-card cx-card"
+                data-art={artTheme(vital.id)}
                 key={vital.id}
                 id={vital.id === "hrv" ? "cardiovascular-indicators" : vital.id === "spo2" ? "respiratory-indicators" : vital.id === "temperature" ? "metabolic-indicators" : vital.id === "radiation" ? "space-hazard-indicators" : vital.id === "sleep" ? "neuro-behavioral-indicators" : undefined}
               >
+                <div className="card-banner" aria-hidden="true"><VitalArt id={vital.id} /></div>
                 <div className="vital-card-topline">
                   <span className="vital-icon" aria-hidden="true">
                     <VitalIcon id={vital.id} />
@@ -572,7 +578,8 @@ export function BloodPressureDashboard() {
 
           <div className="immune-marker-grid">
             {localizedImmuneMarkers.map((marker) => (
-              <article className="immune-marker-card" key={marker.id} data-tone={marker.tone}>
+              <article className="immune-marker-card cx-card" key={marker.id} data-tone={marker.tone} data-art={artTheme(marker.id)}>
+                <div className="card-banner" aria-hidden="true"><VitalArt id={marker.id} /></div>
                 <div className="immune-marker-topline">
                   <span><ImmuneIcon id={marker.id} /></span>
                   <em>{marker.status}</em>
